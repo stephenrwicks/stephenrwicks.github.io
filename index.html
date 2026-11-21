@@ -1,67 +1,360 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <title>Stephen Wicks</title>
-    <style>
-        body {
-            font: 14pt 'Times New Roman', Times, serif;
-            line-height: 20pt;
-            display: grid;
-            justify-items: center;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stephen Wicks, software developer, New Hampshire">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%23364470'/%3E%3Ctext%20x='50'%20y='72'%20font-size='68'%20font-family='Arial'%20font-weight='bold'%20text-anchor='middle'%20fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <title>Stephen Wicks | Software Developer</title>
+  <style>
+    :root {
+      --primary: #364470;
+      --white: color-mix(in oklch, white 97%, var(--primary) 3%);
+      --black: color-mix(in oklch, black 75%, var(--primary) 25%);
+      --border: 1px solid color-mix(in oklch, var(--primary) 20%, transparent);
+      font: normal 16px Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+      color: var(--black);
+      box-sizing: border-box;
+      interpolate-size: allow-keywords;
+      accent-color: var(--primary);
+    }
 
-        header,
-        main {
-            max-width: 1000px;
-        }
-        header {
-            margin-bottom: 10px;
-            text-align: center;
-        }
+    * {
+      font: inherit;
+      margin: 0;
+      padding: 0;
 
-        h1 {
-            font-size: 1.4em;
-        }
+      &,
+      &::before,
+      &::after {
+        box-sizing: border-box;
+      }
 
-        p {
-            margin: 0px 0px .2em 0px;
-        }
-    </style>
+      &:link {
+        text-decoration-color: transparent;
+      }
+    }
+
+    html {
+      background-color: var(--primary);
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      background-color: var(--white);
+      margin: 0 auto;
+      max-width: 47.5rem;
+      padding: 1rem 4rem 4rem 4rem;
+      display: grid;
+    }
+
+    @media (max-width: 37.5rem) {
+      body {
+        padding: 1rem 1.375rem 4rem 1.375rem;
+      }
+    }
+
+    ::selection {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    header,
+    section {
+      padding: 1rem 0;
+    }
+
+    h1 {
+      font-weight: 600;
+      line-height: 1.4;
+      font-size: clamp(1.2rem, 1.45rem + 2.75vw, 2.5rem);
+    }
+
+    h2 {
+      font-weight: 600;
+      line-height: 1.4;
+      font-size: 1.2rem;
+      border-bottom: var(--border);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    strong {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    li p {
+      line-height: 1.3;
+      font-size: .9rem;
+    }
+
+    #intro p:not(:last-of-type),
+    #experience p:not(:last-of-type) {
+      margin-bottom: .3lh;
+    }
+
+    a {
+      cursor: pointer;
+      color: var(--primary);
+      outline: none;
+      width: fit-content;
+
+      &::before {
+        content: "🔗"
+      }
+
+      &:visited {
+        color: var(--primary);
+      }
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        color: var(--primaryLight);
+        text-decoration: underline;
+        text-underline-offset: 0.2rem;
+      }
+
+      &:focus-visible,
+      &:active {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+    }
+
+    .date,
+    .location {
+      font-size: .9rem;
+    }
+
+    .location {
+      margin-bottom: .5rem;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: .8rem;
+    }
+
+    li {
+      display: grid;
+      gap: .2rem;
+    }
+  </style>
+
+
 </head>
 
 <body>
 
-    <header>
-        <h1>Stephen Wicks</h1>
-        <p>stephenrwicks@gmail.com</p>
+  <header>
+    <h1>Stephen Wicks</h1>
+    <p style="font-size: 1.3rem;">Software Developer, MLIS</p>
+    <p>New Hampshire, United States</p>
+    <p>stephenrwicks@gmail.com</p>
+    <p>
+      <a href="https://www.linkedin.com/in/stephenrwicks" target="_blank"
+        rel="noopener">linkedin.com/in/stephenrwicks/</a>
+      </p>
+    <p>
+      <a href="https://github.com/stephenrwicks" target="_blank" rel="noopener">github.com/stephenrwicks</a>
+    </p>
+  </header>
 
-        <a href="https://github.com/stephenrwicks" target="_blank">GitHub</a> | <a
-            href="https://www.linkedin.com/in/stephen-wicks-15820b228/" target="_blank">LinkedIn</a>
-    </header>
+  <section id="intro">
+    <p>I'm a software developer focused on frontend web development. My work has primarily dealt with HTML/CSS,
+      JavaScript, TypeScript, jQuery, React, C#/.NET, PHP, SQL, and in-depth
+      DOM APIs. Recently I've been getting a lot of experience with agentic coding.</p>
+    <p>Web development is overengineered all the time so I try to simplify things whenever I can. I like to use
+      features native to the browser if possible.</p>
 
-    <main>
-        <p>I'm a full-stack developer with a focus on front-end.</p>
-        <p>Some reusable components I've made for vanilla JS projects:</p>
-        <ul>
-            <li>
-                <a href="https://stephenrwicks.github.io/swCheckboxTree/" target="_blank">swCheckboxTree</a>
-            </li>
-        </ul>
+    <p>Before getting into web development in 2022, I was a librarian for about 7 years, and got a Master's in Library
+      and Information Science.</p>
+    <p>
+  </section>
 
-        <p>Some CodePens I've made to practice CSS:</p>
-        <ul>
-            <li>
-                <a href="https://codepen.io/stephenrwicks/pen/oNKvLqR" target="_blank">Working "Kindle" with no JS, no
-                    HTML attributes, no text nodes</a>
-            </li>
-            <li>
-                <a href="https://codepen.io/stephenrwicks/pen/jOgNgwx" target="_blank">Roku Logo Screensaver, with SCSS</a>
-            </li>
-        </ul>
-    </main>
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul>
+      <li>
+        <strong>Newforma</strong>
+        <div>Software Developer</div>
+        <div class="date">February 2025 - Present</div>
+        <div class="location">Manchester, NH</div>
+        <p>I work on an Outlook plugin that integrates with Newforma Project Center, the company's main product. The app
+          is a single page application written in React.</p>
+      </li>
+      <li>
+        <strong>Grove for Libraries</strong>
+        <div>Software Developer (Part-Time)</div>
+        <div class="date">January 2026 - Present</div>
+        <div class="location">Remote</div>
+        <p>Contract work on the Aspen Discovery library catalog software, which is used in 2,500+ libraries, including
+          the one
+          in my hometown. This has been fun to work on given my background.</p>
+        <p>This is mostly PHP and JS/jQuery.</p>
+        <p>Most of my contributions are public <a
+            href="https://github.com/Aspen-Discovery/aspen-discovery/pulls?q=author%3Astephenrwicks" target="_blank"
+            rel="noopener">here</a>.</p>
+      </li>
+      <li>
+        <strong>Avenu Insights & Analytics</strong>
+        <div>Software Developer</div>
+        <div class="date">June 2022 - February 2025</div>
+        <div class="location">Amherst, NH</div>
+        <p>I worked on municipal payments software. I was the main frontend developer on a small team. I mainly worked
+          on <a href="https://pay.eb2gov.com" target="_blank" rel="noopener">pay.eb2gov.com</a> and its internal
+          dashboard.</p>
+        <p>Built a cashiering application for point-of-sale transactions and a form builder to go with it.</p>
+        <p>Built the frontend for a permitting and licensing system.</p>
+        <p>Built a custom datatable solution for a transaction management system.</p>
+      </li>
+      <li>
+        <strong>Simmons University</strong>
+        <div>Adjunct Professor (Part-Time)</div>
+        <div class="date">January 2024 - May 2024</div>
+        <div class="location">Remote</div>
+        <p>I taught an Introduction to Programming class for the MLIS program with Python.</p>
+      </li>
+      <li>
+        <strong>DEKA Research & Development</strong>
+        <div>Robotics Test Technician</div>
+        <div class="date">February 2022 - June 2022</div>
+        <div class="location">Manchester, NH</div>
+        <p>Developed ML models for an autonomous mail delivery robot.</p>
+      </li>
+      <li>
+        <strong>Librarian</strong>
+        <div class="date">August 2015 - February 2022</div>
+        <div class="location">New Hampshire</div>
+        <p>I worked in a few different public libraries and one academic library in NH.</p>
+      </li>
+    </ul>
+  </section>
 
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li>
+        <strong>Simmons University</strong>
+        <div>Master of Librarian and Information Science (MLIS)</div>
+        <div class="date">Graduated 2022</div>
+        <div class="location">Boston, MA</div>
+      </li>
+      <li>
+        <strong>New Hampshire Institute of Art</strong>
+        <div>Bachelor of Fine Arts (BFA) - Creative Writing</div>
+        <div class="date">Graduated 2013</div>
+        <div class="location">Manchester, NH</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Some Side Projects</h2>
+    <ul>
+      <li>
+        <p><strong>Logic-form</strong><a href="https://github.com/stephenrwicks/logic-form" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/logic-form/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>A form generator in a native Web Component that accepts json configuration with complicated logic. The readme
+          goes in detail.</p>
+
+      </li>
+      <li>
+        <p><strong>Chess</strong> <a href="https://github.com/stephenrwicks/chess" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/chess/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>I created a chess analysis board in TypeScript. Programming the rules of chess was a lot of fun. Eventually
+          I'll make an effort at developing a bot that plays decent moves.</p>
+      </li>
+      <li>
+        <p><strong>Tier List Builder</strong> <a href="https://github.com/stephenrwicks/tierlist" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/tierlist/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>Custom drag and drop functionality. Upload images and they get converted into base64. You can also save your
+          tier list as json and then reload it, images included.</p>
+      </li>
+      <li>
+        <p><strong>Calendar</strong> <a href="https://github.com/stephenrwicks/calendar" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/calendar/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>Events calendar in TypeScript. As a restriction this one uses no HTML or CSS, everything is inline (inspect
+          the DOM). Readme goes into some interesting detail.</p>
+      </li>
+      <li>
+        <p><strong>PHP/CSS Filters</strong> <a href="https://github.com/stephenrwicks/php-css-filters" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/php-css-filters/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>There is no JavaScript on this page. Fun experiment to see how far I could push pure CSS, generated from data
+          with PHP. Some modern HTML features on this page too.</p>
+      </li>
+      <li>
+        <p><strong>Wordle</strong> <a href="https://github.com/stephenrwicks/wordle" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/wordle/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>Wordle clone. Uses a list of words I found somewhere.</p>
+      </li>
+      <li>
+        <p><strong>Multiselect Web Component</strong> <a href="https://github.com/stephenrwicks/multiselect"
+            target="_blank" rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/multiselect/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>I made a replacement for select[multiple]. An interesting modern DOM feature is ElementInternals which allows
+          this to work with native forms. The demo page has a lot of detail.</p>
+      </li>
+      <li>
+        <p><strong>Quiz</strong> <a href="https://github.com/stephenrwicks/quiz" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/quiz/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>Very simple pure TS quiz builder. Uses base64 to create a URL to share your quiz and then share results.</p>
+      </li>
+      <li>
+        <p><strong>Data Table</strong> <a href="https://github.com/stephenrwicks/swTable" target="_blank"
+            rel="noopener">Repository</a>
+          <a href="https://stephenrwicks.github.io/swTable/" target="_blank" rel="noopener">Demo</a>
+        </p>
+        <p>Unfinished second version of a data table. Uses the Proxy object in JS a lot. I wrote the first version of this at work. This is one I will probably rewrite with an agent eventually.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="other">
+    <h2>Other</h2>
+    <ul>
+      <li>
+        <p>
+          <a href="https://www.goodreads.com/wicks" target="_blank" rel="noopener">https://codepen.io/stephenrwicks</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="https://www.goodreads.com/wicks" target="_blank" rel="noopener">https://www.goodreads.com/wicks</a>
+        </p>
+      </li>
+      <li>
+        <p>
+          <a href="https://lichess.org/@/Wicks" target="_blank" rel="noopener">https://lichess.org/@/Wicks</a>
+        </p>
+      </li>
+    </ul>
+  </section>
 
 </body>
-
 </html>
