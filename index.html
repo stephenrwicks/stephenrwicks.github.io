@@ -4,7 +4,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stephen Wicks, software developer, New Hampshire">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%23364470'/%3E%3Ctext%20x='50'%20y='72'%20font-size='68'%20font-family='Arial'%20font-weight='bold'%20text-anchor='middle'%20fill='white'%3ES%3C/text%3E%3C/svg%3E">
   <title>Stephen Wicks | Software Developer</title>
@@ -18,14 +17,19 @@
   <style>
     :root {
       --primary: #364470;
-      --white: color-mix(in oklch, white 97%, var(--primary) 3%);
-      --black: color-mix(in oklch, black 75%, var(--primary) 25%);
-      --border: 1px solid color-mix(in oklch, var(--primary) 20%, transparent);
+      --white: #f7f8fb;
+      --black: #080d1b;
+      --border: 1px solid rgba(54, 68, 112, .2);
       font: normal 16px Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
       color: var(--black);
-      box-sizing: border-box;
-      interpolate-size: allow-keywords;
-      accent-color: var(--primary);
+    }
+
+    @supports (color: color-mix(in oklch, white, black)) {
+      :root {
+        --white: color-mix(in oklch, white 97%, var(--primary) 3%);
+        --black: color-mix(in oklch, black 75%, var(--primary) 25%);
+        --border: 1px solid color-mix(in oklch, var(--primary) 20%, transparent);
+      }
     }
 
     * {
@@ -54,7 +58,6 @@
       margin: 0 auto;
       max-width: 47.5rem;
       padding: 1rem 4rem 4rem 4rem;
-      display: grid;
     }
 
     @media (max-width: 37.5rem) {
@@ -108,10 +111,7 @@
     }
 
     a {
-      cursor: pointer;
       color: var(--primary);
-      outline: none;
-      width: fit-content;
 
       &::before {
         content: "🔗"
@@ -124,7 +124,6 @@
       &:hover,
       &:focus-visible,
       &:active {
-        color: var(--primaryLight);
         text-decoration: underline;
         text-underline-offset: 0.2rem;
       }
@@ -186,7 +185,6 @@
 
     <p>Before getting into web development in 2022, I was a librarian for about 7 years, and got a Master's in Library
       and Information Science.</p>
-    <p>
   </section>
 
   <section id="experience">
@@ -197,18 +195,17 @@
         <div>Software Developer</div>
         <div class="date">February 2025 - Present</div>
         <div class="location">Manchester, NH</div>
-        <p>I work on an Outlook plugin that integrates with Newforma Project Center, the company's main product. The app
-          is a single page application written in React.</p>
+        <p>I work on an Outlook plugin that integrates with Newforma Project Center, the company's main project
+          information management software product for architecture, engineering, and construction teams. The app is a
+          single-page application written in React. I work on modernizing its interface and building email filing and file transfer workflows.</p>
       </li>
       <li>
         <strong>Grove for Libraries</strong>
         <div>Software Developer (Part-Time)</div>
         <div class="date">January 2026 - Present</div>
         <div class="location">Remote</div>
-        <p>Contract work on the Aspen Discovery library catalog software, which is used in 2,500+ libraries, including
-          the one
-          in my hometown. This has been fun to work on given my background.</p>
-        <p>This is mostly PHP and JS/jQuery.</p>
+        <p>I contribute to Aspen Discovery, open-source library catalog software used in 2,500+ libraries, including
+          the one in my hometown. My work includes accessibility improvements and feature enhancements mostly in PHP and JavaScript.</p>
         <p>Most of my contributions are public <a
             href="https://github.com/Aspen-Discovery/aspen-discovery/pulls?q=author%3Astephenrwicks" target="_blank"
             rel="noopener">here</a>.</p>
@@ -218,12 +215,9 @@
         <div>Software Developer</div>
         <div class="date">June 2022 - February 2025</div>
         <div class="location">Amherst, NH</div>
-        <p>I worked on municipal payments software. I was the main frontend developer on a small team. I mainly worked
-          on <a href="https://pay.eb2gov.com" target="_blank" rel="noopener">pay.eb2gov.com</a> and its internal
-          dashboard.</p>
-        <p>Built a cashiering application for point-of-sale transactions and a form builder to go with it.</p>
-        <p>Built the frontend for a permitting and licensing system.</p>
-        <p>Built a custom datatable solution for a transaction management system.</p>
+        <p>I was the lead frontend developer on a small team building municipal payments software, including
+          <a href="https://pay.eb2gov.com" target="_blank" rel="noopener">pay.eb2gov.com</a> and its internal
+          dashboard. I built a cashiering application used in 100+ municipalities, a form designer, a permitting and licensing system, a transaction management system, and reusable interface components.</p>
       </li>
       <li>
         <strong>Simmons University</strong>
